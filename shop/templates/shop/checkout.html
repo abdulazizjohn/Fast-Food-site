@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block hero %}
+{% endblock hero %}
+
+{% block main %}
+<section class="pt-32 pb-20 mt-10 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-white mb-8 border-b border-white/10 pb-6 flex items-center gap-3">
+            <i class="fas fa-money-check-alt text-primary-500"></i> Buyurtmani rasmiylashtirish
+        </h1>
+
+        <form method="post" class="flex flex-col lg:flex-row gap-10">
+            {% csrf_token %}
+            <div class="lg:w-2/3 space-y-8">
+                <div class="glass-card rounded-2xl p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-primary-500/20 text-primary-500 flex items-center justify-center text-sm">1</span>
+                        Kontakt ma'lumotlar
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Ism</label>
+                            <input type="text" name="first_name"
+                                value="{% if request.user.first_name %}{{ request.user.first_name }}{% endif %}"
+                                class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition"
+                                placeholder="Ismingizni kiriting">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Telefon</label>
+                            <input type="text" name="phone"
+                                value="{% if request.user.phone %}{{ request.user.phone }}{% endif %}"
+                                class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition"
+                                placeholder="+998 90 123 45 67">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Manzil</label>
+                            <input type="text" name="address"
+                                value="{% if request.user.address %}{{ request.user.address }}{% endif %}"
+                                class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition"
+                                placeholder="Ko'cha nomi, uy raqami, xonadon...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-primary-500/20 text-primary-500 flex items-center justify-center text-sm">2</span>
+                        To'lov usuli
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="payment" value="card" class="peer sr-only" checked>
+                            <div class="glass border-2 border-white/10 rounded-xl p-5 flex items-center gap-4 peer-checked:border-primary-500 peer-checked:bg-primary-500/10 transition">
+                                <div class="w-12 h-12 rounded-full bg-dark-900 flex items-center justify-center text-blue-400 text-2xl shrink-0">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white mb-1">Karta orqali</p>
+                                    <p class="text-xs text-gray-400">Uzcard / Humo</p>
+                                </div>
+                                <div class="absolute top-4 right-4 w-5 h-5 rounded-full border-2 border-primary-500 flex items-center justify-center text-transparent peer-checked:text-primary-500 transition">
+                                    <i class="fas fa-circle text-[10px]"></i>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="payment" value="cash" class="peer sr-only">
+                            <div class="glass border-2 border-white/10 rounded-xl p-5 flex items-center gap-4 peer-checked:border-primary-500 peer-checked:bg-primary-500/10 transition">
+                                <div class="w-12 h-12 rounded-full bg-dark-900 flex items-center justify-center text-green-400 text-2xl shrink-0">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white mb-1">Naqd pul</p>
+                                    <p class="text-xs text-gray-400">Kuryerga yetkazilganda</p>
+                                </div>
+                                <div class="absolute top-4 right-4 w-5 h-5 rounded-full border-2 border-primary-500 flex items-center justify-center text-transparent peer-checked:text-primary-500 transition">
+                                    <i class="fas fa-circle text-[10px]"></i>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-1/3">
+                <div class="glass-card rounded-2xl p-6 lg:p-8 sticky top-28 border border-primary-500/30 shadow-lg shadow-primary-500/10">
+                    <h3 class="text-xl font-bold text-white mb-6 uppercase tracking-wider border-b border-white/10 pb-4">
+                        Yakuniy hisob
+                    </h3>
+
+                    <div class="space-y-4 mb-6 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+                        {% for item in cart_items %}
+                            <div class="flex items-center gap-3">
+                                <img src="{{ item.product.get_image }}" alt="{{ item.product.name }}" class="w-12 h-12 rounded-lg object-cover">
+                                <div class="flex-1">
+                                    <h4 class="text-sm font-bold text-white line-clamp-1">{{ item.product.name }}</h4>
+                                    <p class="text-xs text-gray-400">{{ item.qty }} x {{ item.product.price }}</p>
+                                </div>
+                                <span class="font-bold text-primary-400 text-sm">{{ item.line_total }}</span>
+                            </div>
+                        {% empty %}
+                            <div class="text-gray-400">Savat bo'sh.</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="border-t border-dashed border-white/20 pt-4 mb-8">
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-white">To'lash uchun:</span>
+                            <span class="text-2xl font-extrabold text-primary-500">
+                                {{ cart_total }} <span class="text-xs text-gray-400 font-normal">so'm</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-primary-500 hover:bg-primary-600 text-white rounded-xl py-4 font-bold text-lg flex justify-center items-center gap-2 transition shadow-lg shadow-primary-500/30 hover:-translate-y-1 {% if not cart_items %}opacity-50 pointer-events-none{% endif %}">
+                        Buyurtmani tasdiqlash <i class="fas fa-check-circle"></i>
+                    </button>
+
+                    <div class="mt-4 flex items-center justify-center gap-2 text-xs text-gray-500">
+                        <i class="fas fa-shield-alt text-green-500"></i> Ma'lumotlaringiz xavfsizligi kafolatlangan
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock main %}
+

@@ -1,0 +1,125 @@
+<footer class="bg-dark-900 border-t border-white/10 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <div class="flex items-center gap-2 mb-6 cursor-pointer" onclick="window.scrollTo(0,0)">
+                        <div
+                            class="w-12 h-12 rounded-full bg-primary-500 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-primary-500/30">
+                            <i class="fas fa-hamburger"></i>
+                        </div>
+                        <span class="font-bold text-3xl tracking-tight text-white">Burger<span
+                                class="text-primary-500">House</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-8 text-sm leading-relaxed">Bizning maqsadimiz – har bir mijozga eng
+                        mazali va sifatli tezkor taomlarni tez va issiq holda yetkazib berish.</p>
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full glass hover:bg-primary-500 hover:border-primary-500 flex items-center justify-center text-gray-300 hover:text-white transition group">
+                            <i class="fab fa-telegram-plane group-hover:scale-110 transition"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full glass hover:bg-primary-500 hover:border-primary-500 flex items-center justify-center text-gray-300 hover:text-white transition group">
+                            <i class="fab fa-instagram group-hover:scale-110 transition"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full glass hover:bg-primary-500 hover:border-primary-500 flex items-center justify-center text-gray-300 hover:text-white transition group">
+                            <i class="fab fa-facebook-f group-hover:scale-110 transition"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4
+                        class="text-white font-bold mb-6 uppercase tracking-widest text-sm border-b border-white/10 pb-2">
+                        Menyu</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-primary-500 transition text-sm flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-[10px]"></i> Burgerlar</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-primary-500 transition text-sm flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-[10px]"></i> Pitsalar</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-primary-500 transition text-sm flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-[10px]"></i> Hot-doglar</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-primary-500 transition text-sm flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-[10px]"></i> Ichimliklar</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4
+                        class="text-white font-bold mb-6 uppercase tracking-widest text-sm border-b border-white/10 pb-2">
+                        Sahifalar</h4>
+                    <ul class="space-y-4">
+                        <li><a href="{% url 'index' %}"
+                                class="text-gray-400 hover:text-primary-500 transition text-sm flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-[10px]"></i> Bosh sahifa</a></li>
+                        <li><a href="{% url 'about' %}"
+                                class="text-gray-400 hover:text-primary-500 transition text-sm flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-[10px]"></i> Biz haqimizda</a></li>
+                        <li><a href="{% url 'cart' %}"
+                                class="text-gray-400 hover:text-primary-500 transition text-sm flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-[10px]"></i> Savat</a></li>
+                        <li><a href="{% url 'profile' %}"
+                                class="text-gray-400 hover:text-primary-500 transition text-sm flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-[10px]"></i> Shaxsiy kabinet</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4
+                        class="text-white font-bold mb-6 uppercase tracking-widest text-sm border-b border-white/10 pb-2">
+                        Aloqa</h4>
+                    <ul class="space-y-5">
+                        <li class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full glass flex items-center justify-center text-primary-400 shrink-0">
+                                <i class="fas fa-map-marker-alt text-lg"></i>
+                            </div>
+                            <span class="text-gray-400 text-sm leading-relaxed mt-2">Toshkent shahar, Yunusobod tumani,
+                                Amir Temur ko'chasi 14-uy</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full glass flex items-center justify-center text-primary-400 shrink-0">
+                                <i class="fas fa-phone-alt text-lg"></i>
+                            </div>
+                            <span
+                                class="text-gray-400 text-sm font-medium hover:text-white transition cursor-pointer">+998
+                                90 123 45 67</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full glass flex items-center justify-center text-primary-400 shrink-0">
+                                <i class="fas fa-envelope text-lg"></i>
+                            </div>
+                            <span
+                                class="text-gray-400 text-sm hover:text-white transition cursor-pointer">info@burgerhouse.uz</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-gray-500 text-sm">
+                    &copy; <span id="current-year"></span> BurgerHouse. Barcha huquqlar himoyalangan.
+                </p>
+                <div class="flex gap-3">
+                    <div
+                        class="w-12 h-8 glass rounded flex items-center justify-center cursor-pointer hover:border-white/30 transition">
+                        <i class="fab fa-cc-visa text-gray-300 text-xl"></i>
+                    </div>
+                    <div
+                        class="w-12 h-8 glass rounded flex items-center justify-center cursor-pointer hover:border-white/30 transition">
+                        <i class="fab fa-cc-mastercard text-gray-300 text-xl"></i>
+                    </div>
+                    <div
+                        class="w-12 h-8 glass rounded flex items-center justify-center cursor-pointer hover:border-white/30 transition font-bold text-gray-300 text-xs">
+                        PAY
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>

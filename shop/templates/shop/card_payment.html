@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block hero %}
+{% endblock hero %}
+
+{% block main %}
+<section class="pt-32 pb-20 mt-10 min-h-screen">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-white mb-8 border-b border-white/10 pb-6 flex items-center gap-3">
+            <i class="fas fa-credit-card text-primary-500"></i> Karta orqali to'lov
+        </h1>
+
+        <div class="glass-card rounded-2xl p-6 md:p-8">
+            <form method="post" class="space-y-6">
+                {% csrf_token %}
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Karta raqami</label>
+                    <input type="text" name="card_number" inputmode="numeric" required
+                        class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition"
+                        placeholder="8600 0000 0000 0000">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Amal qilish muddati</label>
+                        <input type="text" name="exp" required
+                            class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition"
+                            placeholder="MM/YY">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">CVV</label>
+                        <input type="password" name="cvv" required
+                            class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition"
+                            placeholder="***">
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-primary-500 hover:bg-primary-600 text-white rounded-xl py-4 font-bold text-lg flex justify-center items-center gap-2 transition shadow-lg shadow-primary-500/30">
+                    To'lovni tasdiqlash <i class="fas fa-lock"></i>
+                </button>
+
+                <p class="text-xs text-gray-500 text-center">
+                    Bu demo sahifa: haqiqiy to'lov tizimiga ulanmagan.
+                </p>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock main %}
+
